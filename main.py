@@ -1,5 +1,4 @@
 import os
-import threading
 import tkinter as tk
 from tkinter import ttk
 
@@ -195,8 +194,7 @@ def run_translator():
     
     if not keep_running:
         keep_running = True
-        update_translation_thread = threading.Thread(target=update_translation)        # using multi threading for efficient cpu usage
-        update_translation_thread.start()
+        update_translation()
 
 def kill_execution():
     global keep_running
